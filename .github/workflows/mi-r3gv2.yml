@@ -54,6 +54,10 @@ jobs:
         ./clear_tree.sh
         ./build_firmware.sh
         popd
+        
+    - name: Check kernel flash and RAM config
+      run: |
+          grep -E "FLASH|PHYSMAP|DRAM|RAM_SIZE|JFFS2" trunk/linux-3.4.x/.config
 
     - name: Run custom post-build script
       run: '[[ -f post-build.sh ]] && . post-build.sh || :'
